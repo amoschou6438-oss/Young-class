@@ -785,6 +785,79 @@ svg.rb { position:absolute; left:0; top:0; overflow:visible; pointer-events:none
 #members-roster-wrap .roster-panel-header .count-pill{order:2;margin-left:auto;white-space:nowrap;flex:none;}
 #page-birthday .table-wrap,#page-birthday-parent .table-wrap{overflow-x:auto !important;-webkit-overflow-scrolling:touch;}
 </style>
+<style>
+/* ═════════ 主畫面：3D 玻璃卡片輪播（深色宇宙風）═════════ */
+body:has(#screen-home.active){ background:#03060c; }
+#screen-home.active{ position:relative; display:flex; flex-direction:column; justify-content:center; min-height:calc(100vh - 150px); min-height:calc(100svh - 150px); overflow:hidden;
+  background:
+   radial-gradient(ellipse 70% 38% at 50% 58%, rgba(40,190,210,.20), transparent 70%),
+   radial-gradient(ellipse 120% 60% at 50% 120%, rgba(30,90,150,.28), transparent 70%),
+   #03060c; }
+#screen-home.active::before, #screen-home.active::after{ content:''; position:absolute; inset:0; pointer-events:none; }
+#screen-home.active::before{ background-image:
+   radial-gradient(1.5px 1.5px at 12% 18%, #cfeaff 50%, transparent 51%),
+   radial-gradient(1px 1px at 78% 12%, #fff 50%, transparent 51%),
+   radial-gradient(1.5px 1.5px at 88% 46%, #bfe9ff 50%, transparent 51%),
+   radial-gradient(1px 1px at 24% 72%, #fff 50%, transparent 51%),
+   radial-gradient(1.5px 1.5px at 62% 84%, #cfeaff 50%, transparent 51%),
+   radial-gradient(1px 1px at 40% 8%, #fff 50%, transparent 51%),
+   radial-gradient(1px 1px at 6% 52%, #fff 50%, transparent 51%),
+   radial-gradient(1.5px 1.5px at 94% 80%, #cfeaff 50%, transparent 51%);
+   animation:cfTwinkle 4.5s ease-in-out infinite; }
+#screen-home.active::after{ background:radial-gradient(circle at 50% 50%, rgba(80,220,230,.10), transparent 40%); animation:cfPulse 5s ease-in-out infinite; }
+@keyframes cfTwinkle{ 0%,100%{opacity:.35} 50%{opacity:1} }
+@keyframes cfPulse{ 0%,100%{opacity:.4; transform:scale(.9)} 50%{opacity:1; transform:scale(1.08)} }
+#screen-home .main{ position:relative; z-index:1; max-width:760px; width:100%; margin:0 auto; padding:10px 0 40px; }
+#hs-list.hs-list{ display:block; }
+.cf-stage{ position:relative; height:clamp(330px,62vh,400px); perspective:620px; perspective-origin:50% 45%; overflow:visible; user-select:none; -webkit-user-select:none; }
+.cf-card{ --ac:#3cd7e0; --al:#8ff; position:absolute; left:50%; top:50%; width:clamp(200px,60vw,250px); height:clamp(270px,52vh,330px); padding:0; border-radius:26px; cursor:pointer; text-align:center; color:#e9f7fb;
+  font-family:'Noto Sans TC',sans-serif; -webkit-tap-highlight-color:transparent; will-change:transform,opacity;
+  border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 34%,rgba(10,20,30,.55)) 0%,rgba(14,26,38,.62) 55%,rgba(8,14,22,.8) 100%);
+  box-shadow:0 18px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 30px color-mix(in srgb,var(--ac) 14%,transparent);
+  transform-style:preserve-3d; backface-visibility:hidden; -webkit-backface-visibility:hidden; contain:layout style; }
+.cf-glow,.cf-shade{ position:absolute; inset:0; border-radius:inherit; pointer-events:none; will-change:opacity; }
+.cf-glow{ opacity:0; box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 70%,transparent), 0 0 42px color-mix(in srgb,var(--ac) 55%,transparent), 0 0 110px color-mix(in srgb,var(--ac) 28%,transparent), 0 24px 50px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 40px color-mix(in srgb,var(--ac) 22%,transparent);; }
+.cf-shade{ opacity:0; background:rgba(4,10,16,.62); }
+@keyframes cfStageIn{ from{opacity:0} to{opacity:1} }
+.cf-stage{ animation:cfStageIn .7s ease-out both; }
+.cf-card:focus-visible{ outline:3px solid #8ff; outline-offset:5px; }
+.cf-card::before{ content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; overflow:hidden;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 48%,transparent 60%); background-size:260% 100%; background-position:160% 0; }
+.cf-card.on::before{ animation:cfSheen 5.5s ease-in-out infinite 1s; }
+@keyframes cfSheen{ 0%,55%{background-position:160% 0} 100%{background-position:-60% 0} }
+.cf-in{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:20px 18px; }
+.cf-card.on .cf-in{ animation:cfFloat 4.2s ease-in-out infinite; }
+@keyframes cfFloat{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-6px) } }
+.cf-no{ position:absolute; top:14px; left:18px; font-size:.78rem; font-weight:900; letter-spacing:.18em; color:color-mix(in srgb,var(--al) 80%,#fff); opacity:.75; }
+.cf-ico{ width:84px; height:84px; border-radius:24px; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--al) 70%,transparent),color-mix(in srgb,var(--ac) 55%,transparent) 70%);
+  box-shadow:0 0 28px color-mix(in srgb,var(--ac) 60%,transparent), inset 0 1px 0 rgba(255,255,255,.5); }
+.cf-ico svg{ width:48px; height:48px; filter:drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+.cf-card.on .cf-ico svg{ animation:cfBob 3.4s ease-in-out infinite; }
+@keyframes cfBob{ 0%,100%{transform:rotate(0) scale(1)} 50%{transform:rotate(-6deg) scale(1.08)} }
+.cf-txt{ display:flex; flex-direction:column; gap:8px; }
+.cf-title{ display:block; font-size:1.28rem; font-weight:900; letter-spacing:.06em; color:#fff; text-shadow:0 0 14px color-mix(in srgb,var(--ac) 70%,transparent); }
+.cf-desc{ display:block; font-size:.78rem; line-height:1.55; color:rgba(220,238,246,.72); font-weight:500; }
+.cf-go{ margin-top:2px; font-size:.78rem; font-weight:700; letter-spacing:.1em; padding:5px 14px; border-radius:99px; color:#06222a; background:linear-gradient(90deg,var(--al),var(--ac)); opacity:0; transform:translateY(6px); transition:opacity .5s .2s, transform .5s .2s; }
+.cf-card.on .cf-go{ opacity:1; transform:none; }
+.cf-ctl{ display:flex; align-items:center; justify-content:center; gap:16px; margin-top:14px; }
+.cf-arrow{ width:30px; height:30px; border-radius:50%; border:1.5px solid rgba(160,230,245,.55); background:#6fd0ec; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;
+  box-shadow:0 0 16px rgba(90,200,235,.55); transition:background .3s, box-shadow .3s, transform .2s, border-color .3s; -webkit-tap-highlight-color:transparent; }
+.cf-arrow svg{ width:16px; height:16px; fill:none; stroke:#06222a; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.cf-arrow:active{ transform:scale(.88); }
+.cf-arrow.dis{ background:transparent; border-color:rgba(160,200,215,.35); box-shadow:none; cursor:default; }
+.cf-arrow.dis svg{ stroke:rgba(190,220,232,.6); }
+.cf-dots{ display:flex; align-items:center; gap:7px; }
+.cf-dot{ width:6px; height:6px; padding:0; border:0; border-radius:99px; background:rgba(180,210,225,.38); cursor:pointer; transition:width .45s cubic-bezier(.22,.9,.25,1), background .3s, box-shadow .3s; }
+.cf-dot.on{ width:22px; background:#6fd0ec; box-shadow:0 0 10px rgba(90,200,235,.8); }
+.cf-boot .cf-card{ opacity:0 !important; transform:translate(-50%,-50%) translate3d(0,0,-300px) scale(.5) !important; transition:none !important; }
+@media (max-width:768px){ #screen-home.active{ min-height:calc(100vh - 130px); min-height:calc(100svh - 130px); } }
+@media (prefers-reduced-motion:reduce){
+  #screen-home.active::before,#screen-home.active::after,.cf-card.on::before,.cf-card.on .cf-in,.cf-card.on .cf-ico svg{ animation:none !important; }
+  .cf-card{ transition:opacity .2s !important; }
+}
+</style>
 </head>
 <body>
 
@@ -4753,7 +4826,7 @@ var R=window.Ribbon, PAL=R.PAL, IC=R.IC;
 function svgIco(name){ return '<svg viewBox="0 0 48 48" fill="#fff" aria-hidden="true">'+IC[name]+'</svg>'; }
 function pad(n){ return (n<10?'0':'')+n; }
 
-/* ── 主畫面：一個功能鈕 = 一條橫條 ── */
+/* ── 主畫面：3D 玻璃卡片輪播（Coverflow）── */
 var HOME=[
  {pal:0, ico:'people', title:'參加名單點選', desc:'查看與管理所有學員、學輔、資輔、家長名單', on:"goToPage('members')"},
  {pal:1, ico:'image',  title:'參加名單匯出', desc:'將本次青少班報名人員統計表匯出成一張圖片', on:"exportAttendanceImage(this.querySelector('.hc-chip'))"},
@@ -4764,32 +4837,137 @@ var HOME=[
  {pal:6, ico:'trophy', title:'全勤名單',     desc:'查看今年全勤獎學員名單，並可開啟LINE回報', on:"showFullAttendanceModal()"}
 ];
 var list=document.getElementById('hs-list');
+var cur=0, cards=[], dots=[], btnPrev, btnNext, stage, moved=false;
 function buildHome(){
   if(!list) return;
+  list.innerHTML='';
+  stage=document.createElement('div'); stage.className='cf-stage'; stage.setAttribute('role','group'); stage.setAttribute('aria-label','功能選單');
   HOME.forEach(function(h,i){
     var p=PAL[h.pal], b=document.createElement('button');
-    b.type='button'; b.className='hs'; b.setAttribute('data-uid','hs'+i); b.setAttribute('onclick',h.on); b.title=h.desc;
-    b.style.cssText='--i:'+i+';--dk:'+p.t+';--nc:'+p.c;
-    b.innerHTML=R.skeleton('hs'+i,p,null,i===0,i===HOME.length-1)+
-      '<span class="hs-num">'+pad(i+1)+'<small>功能</small></span>'+
-      '<span class="hs-ico">'+svgIco(h.ico)+'</span>'+
-      '<span class="hs-txt"><span class="hc-chip hs-title">'+h.title+'</span><span class="hs-desc">'+h.desc+'</span></span>';
-    list.appendChild(b);
+    b.type='button'; b.className='cf-card'; b.setAttribute('onclick',h.on); b.title=h.desc;
+    b.style.setProperty('--ac',p.c); b.style.setProperty('--al',p.l);
+    b.innerHTML='<span class="cf-glow"></span><span class="cf-in">'+
+      '<span class="cf-no">'+pad(i+1)+'</span>'+
+      '<span class="cf-ico">'+svgIco(h.ico)+'</span>'+
+      '<span class="cf-txt"><span class="hc-chip cf-title">'+h.title+'</span><span class="cf-desc">'+h.desc+'</span></span>'+
+      '<span class="cf-go">點擊進入 ›</span></span><span class="cf-shade"></span>';
+    b.__glow=b.firstChild; b.__shade=b.lastChild;
+    stage.appendChild(b); cards.push(b);
   });
+  var ctl=document.createElement('div'); ctl.className='cf-ctl';
+  btnPrev=document.createElement('button'); btnPrev.type='button'; btnPrev.className='cf-arrow'; btnPrev.setAttribute('aria-label','上一個'); btnPrev.innerHTML='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
+  btnNext=document.createElement('button'); btnNext.type='button'; btnNext.className='cf-arrow'; btnNext.setAttribute('aria-label','下一個'); btnNext.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+  var dw=document.createElement('div'); dw.className='cf-dots';
+  HOME.forEach(function(h,i){ var d=document.createElement('button'); d.type='button'; d.className='cf-dot'; d.setAttribute('aria-label',h.title); d.onclick=function(){ go(i); }; dw.appendChild(d); dots.push(d); });
+  ctl.appendChild(btnPrev); ctl.appendChild(dw); ctl.appendChild(btnNext);
+  list.appendChild(stage); list.appendChild(ctl);
+  btnPrev.onclick=function(){ go(cur-1); }; btnNext.onclick=function(){ go(cur+1); };
+
+  /* 點到側邊卡片 → 先移到中間；點中間卡片 → 執行功能 */
+  stage.addEventListener('click',function(e){
+    var c=e.target.closest('.cf-card'); if(!c) return;
+    var i=cards.indexOf(c);
+    if(moved || i!==cur){ e.preventDefault(); e.stopPropagation(); if(!moved) go(i); }
+  },true);
+  /* 左右滑動：卡片跟著手指走，放開後帶著速度滑到最近的一張 */
+  var sx=null, sy=0, sPos=0, dragOn=false, samples=[];
+  function stepPx(){ return (cards[0].offsetWidth||230)*.62; }
+  stage.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse' && e.button!==0) return;
+    sx=e.clientX; sy=e.clientY; sPos=pos; dragOn=false; moved=false;
+    samples=[{t:e.timeStamp,x:e.clientX}];
+  });
+  window.addEventListener('pointermove',function(e){
+    if(sx===null) return;
+    var dx=e.clientX-sx, dy=e.clientY-sy;
+    if(!dragOn){
+      if(Math.abs(dx)>10 && Math.abs(dx)>Math.abs(dy)){ dragOn=true; moved=true; if(raf){ cancelAnimationFrame(raf); raf=0; } vel=0; sPos=pos; sx=e.clientX; dx=0; samples=[{t:e.timeStamp,x:e.clientX}]; }
+      else return;
+    }
+    var p=sPos-dx/stepPx(), max=HOME.length-1;
+    if(p<0) p*=.35; else if(p>max) p=max+(p-max)*.35;   /* 到頭了有橡皮筋阻尼 */
+    pos=p; samples.push({t:e.timeStamp,x:e.clientX}); if(samples.length>6) samples.shift();
+    render();
+  });
+  function end(){
+    if(sx===null) return;
+    var was=dragOn; sx=null; dragOn=false;
+    if(was){
+      var v=0, f=samples[0], l=samples[samples.length-1];
+      if(l.t>f.t) v=-(l.x-f.x)/(l.t-f.t)*1000/stepPx();   /* 張/秒 */
+      v=Math.max(-12,Math.min(12,v));
+      var t=Math.round(pos+Math.max(-1,Math.min(1,v*.16)));
+      cur=Math.max(0,Math.min(HOME.length-1,t)); vel=v;
+      updateState(); run();
+    }
+    setTimeout(function(){ moved=false; },60);
+  }
+  window.addEventListener('pointerup',end);
+  window.addEventListener('pointercancel',end);
+  stage.style.touchAction='pan-y';
+  document.addEventListener('keydown',function(e){
+    if(!document.getElementById('screen-home').classList.contains('active')) return;
+    if(/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')) return;
+    if(document.querySelector('.modal.show,.modal.active,.modal.open')) return;
+    if(e.key==='ArrowRight') go(cur+1); else if(e.key==='ArrowLeft') go(cur-1);
+  });
+  list.classList.add('cf-boot'); layoutHome();
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ list.classList.remove('cf-boot'); }); });
 }
-function layoutHome(){
-  if(!list) return;
-  var W=Math.round(list.clientWidth); if(!W) return;
-  var narrow=W<520, H=Math.round(narrow?Math.max(116,W*.335):W*.275);
-  var ky=H/263, kx=narrow?W/1080:W/957;
-  list.style.setProperty('--hsg',(52*ky).toFixed(1)+'px');
-  list.style.setProperty('--hsh',H+'px');
-  list.style.setProperty('--kx',kx.toFixed(4)); list.style.setProperty('--ky',ky.toFixed(4));
-  var els=list.children;
-  for(var i=0;i<els.length;i++){
-    R.apply(els[i],{W:W,H:H,kx:kx,ky:ky,first:i===0,last:i===els.length-1,nextL:i<els.length-1?PAL[HOME[i+1].pal].l:null});
+/* 單一連續位置 pos（可以是 1.37 這種小數）＋ 臨界阻尼彈簧：
+   每張卡片的位置、角度、透明度都由 (i - pos) 算出來，所以任何時刻被打斷、
+   連點、拖曳都不會跳格，轉動全程連續。 */
+var pos=0, vel=0, raf=0, lastT=0, OMEGA=9.5;
+var REDUCE=window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+function sstep(t){ return t*t*(3-2*t); }
+function pose(o,cw){
+  var a=Math.abs(o), sg=o<0?-1:1, a1=Math.min(a,1), ex=Math.max(a-1,0), s=sstep(a1);
+  return { x:sg*(cw*.70*a1+ex*cw*.26),
+           ry:-sg*(66*a1+Math.min(ex,2)*5),
+           z:80-190*s-ex*80,
+           sc:Math.max(.62,1-.16*s-ex*.08) };
+}
+function tf(p){ return 'translate(-50%,-50%) translate3d('+p.x.toFixed(2)+'px,0,'+p.z.toFixed(1)+'px) rotateY('+p.ry.toFixed(2)+'deg) scale('+p.sc.toFixed(4)+')'; }
+function opa(a){ return a<=1?1-.2*a : a<=2?.8-.4*(a-1) : a<=3?.4-.4*(a-2) : 0; }
+function render(){
+  if(!cards.length) return;
+  var cw=cards[0].offsetWidth||230;
+  for(var i=0;i<cards.length;i++){
+    var c=cards[i], o=i-pos, a=Math.abs(o);
+    if(a>3.05){ if(!c.__hid){ c.style.visibility='hidden'; c.__hid=1; } continue; }
+    if(c.__hid){ c.style.visibility=''; c.__hid=0; }
+    c.style.transform=tf(pose(o,cw));
+    c.style.opacity=opa(a).toFixed(3);
+    c.style.zIndex=Math.round((20-a)*10);
+    c.__glow.style.opacity=Math.max(0,1-a).toFixed(3);
+    c.__shade.style.opacity=Math.min(a,1).toFixed(3);
   }
 }
+function updateState(){
+  cards.forEach(function(c,i){
+    var a=Math.abs(i-cur);
+    c.style.pointerEvents = a>2?'none':'auto';
+    c.classList.toggle('on',a===0);
+    c.classList.toggle('side',a>0);
+    c.tabIndex = a===0?0:-1;
+    c.setAttribute('aria-hidden',a>2?'true':'false');
+  });
+  dots.forEach(function(d,i){ d.classList.toggle('on',i===cur); });
+  if(btnPrev){ btnPrev.classList.toggle('dis',cur===0); btnPrev.disabled=cur===0; btnNext.classList.toggle('dis',cur===HOME.length-1); btnNext.disabled=cur===HOME.length-1; }
+}
+function tick(t){
+  var dt=Math.min(.032,Math.max(.001,(t-lastT)/1000)); lastT=t;
+  var x=pos-cur, e=Math.exp(-OMEGA*dt), B=vel+OMEGA*x;
+  pos=cur+(x+B*dt)*e; vel=(vel-OMEGA*B*dt)*e;
+  if(Math.abs(pos-cur)<.0004 && Math.abs(vel)<.003){ pos=cur; vel=0; raf=0; render(); return; }
+  render(); raf=requestAnimationFrame(tick);
+}
+function run(){
+  if(REDUCE){ pos=cur; vel=0; render(); return; }
+  if(!raf){ lastT=performance.now(); raf=requestAnimationFrame(tick); }
+}
+function go(i){ i=Math.max(0,Math.min(HOME.length-1,i)); if(i===cur) return; cur=i; updateState(); run(); }
+function layoutHome(){ if(!list||!cards.length) return; if(!raf) pos=cur; render(); updateState(); }
 
 /* ── 各頁橫幅：同一造型的縮小版 ── */
 var PG={
